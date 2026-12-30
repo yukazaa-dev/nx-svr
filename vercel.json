@@ -1,4 +1,11 @@
 {
   "version": 2,
-  "cleanUrls": true
+  "builds": [
+    { "src": "tiktok.js", "use": "@vercel/node" },
+    { "src": "index.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/tiktok", "dest": "/tiktok.js" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }
