@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXT SAVER — TikTok Downloader</title>
+  <style>
+    :root {
+      --bg: #f6eedc;
+      --card: #fffdf7;
+      --ink: #111111;
+      --muted: #4b5563;
+      --yellow: #f7e4a8;
+      --mint: #c9f2d8;
+      --blue: #cbe7ff;
+      --cream: #fbf3e4;
+      --peach: #ffd8be;
+      --red: #ffc9c9;
+      --border: 2px solid #111111;
+      --shadow: 4px 4px 0px #111111;
+      --shadow-lg: 6px 6px 0px #111111;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .header {
+      background: var(--card);
+      border: var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      background: var(--mint);
+      border: var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    .card {
+      background: var(--card);
+      border: var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 13px 14px;
+      background: #ffffff;
+      border: var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    button, a.btn {
+      background: var(--yellow);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 3px 3px 0px #111111;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      white-space: nowrap;
+    }
+
+    button:active, a.btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-mint { background: var(--mint); }
+    .btn-blue { background: var(--blue); }
+    .btn-peach { background: var(--peach); }
+    .btn-cream { background: var(--cream); }
+
+    .actions-top {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 11.5px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: var(--border);
+      background: var(--cream);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    .status.error { background: var(--red); }
+    .status.ok { background: var(--mint); }
+
+    #resultCard { display: none; }
+    #resultCard.show { display: block; }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: var(--border);
+      object-fit: cover;
+      background: var(--yellow);
+    }
+
+    .author-name { font-size: 15px; font-weight: 900; }
+    .author-user { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    .caption {
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 600;
+      margin: 0 0 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      border: var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .stat-box.yellow { background: var(--yellow); }
+    .stat-box.mint { background: var(--mint); }
+    .stat-box.blue { background: var(--blue); }
+    .stat-box.peach { background: var(--peach); }
+
+    .stat-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; }
+    .stat-val { font-size: 14px; font-weight: 900; margin-top: 4px; font-family: 'Courier New', Courier, monospace; }
+
+    .preview-video {
+      width: 100%;
+      max-height: 420px;
+      border-radius: 12px;
+      border: var(--border);
+      background: #111111;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .slide-item {
+      background: var(--cream);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 3px 3px 0px #111111;
+      text-align: center;
+    }
+
+    .slide-item img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .input-row { flex-direction: column; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .slide-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>NEXT SAVER</h1>
+        <p>Download Video, Slide Foto &amp; Audio TikTok Tanpa Watermark</p>
+      </div>
+      <div class="badge">⚡ NO WATERMARK</div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Tempel Link TikTok</h2>
+      <div class="input-row">
+        <input
+          type="text"
+          id="urlInput"
+          placeholder="https://vt.tiktok.com/xxxxx/"
+          onkeydown="if (event.key === 'Enter') fetchTikTok()"
+        />
+        <button id="goBtn" onclick="fetchTikTok()">Download</button>
+      </div>
+      <div class="actions-top">
+        <button class="btn-small btn-cream" onclick="pasteLink()">Tempel dari Clipboard</button>
+        <button class="btn-small btn-cream" onclick="clearInput()">Hapus</button>
+      </div>
+      <div id="statusBox" class="status">
+        Siap! Tempel link video atau slide foto TikTok di atas.
+      </div>
+    </div>
+
+    <div id="resultCard" class="card">
+      <h2 class="card-title">Hasil Unduhan</h2>
+      <div id="resultContent"></div>
+    </div>
+
+    <div class="footer">NEXT SAVER • Powered by Vercel Serverless</div>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById('urlInput');
+    const goBtn = document.getElementById('goBtn');
+    const statusBox = document.getElementById('statusBox');
+    const resultCard = document.getElementById('resultCard');
+    const resultContent = document.getElementById('resultContent');
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function setStatus(msg, type = '') {
+      statusBox.className = 'status' + (type ? ` ${type}` : '');
+      statusBox.innerText = msg;
+    }
+
+    async function pasteLink() {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) urlInput.value = text.trim();
+      } catch {
+        setStatus('Gagal membaca clipboard. Tempel manual aja ya.', 'error');
+      }
+    }
+
+    function clearInput() {
+      urlInput.value = '';
+      resultCard.classList.remove('show');
+      resultContent.innerHTML = '';
+      setStatus('Siap! Tempel link video atau slide foto TikTok di atas.');
+    }
+
+    async function fetchTikTok() {
+      const url = urlInput.value.trim();
+      if (!url) return setStatus('Masukkan link TikTok dulu!', 'error');
+
+      goBtn.disabled = true;
+      goBtn.innerText = 'Memproses...';
+      resultCard.classList.remove('show');
+      setStatus('Sedang mengambil data dari TikTok...');
+
+      try {
+        const res = await fetch(`/api/tiktok?url=${encodeURIComponent(url)}`);
+        const json = await res.json();
+
+        if (!json.status || !json.data) {
+          setStatus(json.message || 'Gagal mengambil data.', 'error');
+          return;
+        }
+
+        renderResult(json.data);
+        setStatus('Berhasil! Pilih format unduhan di bawah.', 'ok');
+      } catch (err) {
+        setStatus('Koneksi bermasalah: ' + err.message, 'error');
+      } finally {
+        goBtn.disabled = false;
+        goBtn.innerText = 'Download';
+      }
+    }
+
+    function renderResult(d) {
+      const isSlide = Array.isArray(d.images) && d.images.length > 0;
+      const avatarHtml = d.author.avatar
+        ? `<img class="avatar" src="${escapeHtml(d.author.avatar)}" alt="avatar" />`
+        : `<div class="avatar"></div>`;
+
+      let mediaHtml = '';
+      if (isSlide) {
+        mediaHtml = `
+          <div class="slide-grid">
+            ${d.images.map((img, i) => `
+              <div class="slide-item">
+                <img src="${escapeHtml(img)}" alt="Slide ${i + 1}" />
+                <a class="btn btn-small btn-blue" href="${escapeHtml(img)}" target="_blank" rel="noopener">Unduh Slide ${i + 1}</a>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (d.play) {
+        mediaHtml = `
+          <video class="preview-video" controls poster="${escapeHtml(d.cover)}" src="${escapeHtml(d.play)}"></video>
+        `;
+      }
+
+      const buttons = [];
+      if (!isSlide && d.play) {
+        buttons.push(`<a class="btn btn-mint" href="${escapeHtml(d.play)}" target="_blank" rel="noopener">⬇ Video No WM</a>`);
+      }
+      if (!isSlide && d.hdplay) {
+        buttons.push(`<a class="btn btn-blue" href="${escapeHtml(d.hdplay)}" target="_blank" rel="noopener">⬇ Video HD</a>`);
+      }
+      if (d.music) {
+        buttons.push(`<a class="btn btn-peach" href="${escapeHtml(d.music)}" target="_blank" rel="noopener">🎵 Download MP3</a>`);
+      }
+
+      resultContent.innerHTML = `
+        <div class="author-row">
+          ${avatarHtml}
+          <div>
+            <div class="author-name">${escapeHtml(d.author.nickname)}</div>
+            <div class="author-user">@${escapeHtml(d.author.username)} • ${escapeHtml(d.duration)}d • ${escapeHtml(d.region)}</div>
+          </div>
+        </div>
+
+        <p class="caption">${escapeHtml(d.title)}</p>
+
+        <div class="stats-grid">
+          <div class="stat-box yellow">
+            <div class="stat-label">Views</div>
+            <div class="stat-val">${fmtNum(d.stats.views)}</div>
+          </div>
+          <div class="stat-box mint">
+            <div class="stat-label">Likes</div>
+            <div class="stat-val">${fmtNum(d.stats.likes)}</div>
+          </div>
+          <div class="stat-box blue">
+            <div class="stat-label">Komen</div>
+            <div class="stat-val">${fmtNum(d.stats.comments)}</div>
+          </div>
+          <div class="stat-box peach">
+            <div class="stat-label">Share</div>
+            <div class="stat-val">${fmtNum(d.stats.shares)}</div>
+          </div>
+        </div>
+
+        ${mediaHtml}
+
+        <div class="dl-grid">
+          ${buttons.join('')}
+        </div>
+      `;
+
+      resultCard.classList.add('show');
+    }
+  </script>
+</body>
+</html>
